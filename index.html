@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17131c">
+<title>Saabiraa, one tiny announcement ✨</title>
+<style>
+:root{--bg:#17131c;--cream:#fff4e8;--pink:#f3a9b9;--gold:#e8c783;--muted:#c2b5c3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#493044 0%,transparent 48%),linear-gradient(160deg,#17131c,#211927 65%,#12121a);overflow-x:hidden}
+main{width:min(100%,520px);min-height:100svh;margin:auto;padding:30px 22px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center}
+.sparkle{position:fixed;pointer-events:none;color:#f4dca7;opacity:.65;animation:float 7s ease-in-out infinite}
+.sparkle:nth-child(1){top:10%;left:9%;font-size:20px}.sparkle:nth-child(2){top:20%;right:10%;font-size:13px;animation-delay:-2s}.sparkle:nth-child(3){bottom:15%;left:13%;font-size:17px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0);opacity:.35}50%{transform:translateY(-18px) rotate(25deg);opacity:.9}}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:17px}
+h1{font-weight:400;font-size:clamp(38px,11vw,58px);line-height:.98;letter-spacing:-.05em;margin:0}
+h1 span{font-style:italic;color:var(--pink)}
+.intro{font:13px/1.65 Arial,sans-serif;color:var(--muted);max-width:330px;margin:18px auto 25px}
+.panel{width:100%;border:1px solid rgba(232,199,131,.32);border-radius:25px;padding:27px 22px 25px;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025));box-shadow:0 24px 70px rgba(0,0,0,.28);backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(243,169,185,.09);filter:blur(30px);top:-100px;right:-65px}
+.stamp{width:56px;height:56px;border-radius:50%;border:1px solid rgba(232,199,131,.55);display:grid;place-items:center;margin:0 auto 17px;color:var(--gold);font-size:25px;animation:stamp 3s ease-in-out infinite}
+@keyframes stamp{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}
+.panel h2{font-size:29px;font-weight:400;margin:0 0 12px}
+.panel p{font-size:15px;line-height:1.75;color:#eee0df;margin:0 auto;max-width:350px}
+button{font:12px Arial,sans-serif;letter-spacing:.06em;border:0;border-radius:999px;padding:14px 20px;cursor:pointer;transition:transform .2s,filter .2s}
+button:active{transform:scale(.96)}
+.primary{background:linear-gradient(135deg,#f2c6c8,#e9c783);color:#2a1d26;font-weight:bold;margin-top:22px;box-shadow:0 8px 25px rgba(232,199,131,.18)}
+#surprise{min-height:25px;margin-top:14px;font:12px/1.5 Arial,sans-serif;color:var(--gold)}
+.hidden-note{display:none;margin-top:20px;padding-top:18px;border-top:1px solid rgba(232,199,131,.2);animation:rise .7s ease both}
+.hidden-note.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hidden-note .big{font-size:25px;color:var(--pink);margin-bottom:10px}
+.hidden-note p{font-size:15px}
+.signature{font-style:italic;color:var(--gold);margin-top:13px}
+.mini-game{margin-top:24px}
+.mini-game .question{font-size:14px;color:#d9cbd3;margin-bottom:12px}
+.choices{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.choices button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--cream);padding:11px 15px}
+.choices button:hover{border-color:var(--gold)}
+#gameResult{font:12px/1.5 Arial,sans-serif;color:var(--pink);min-height:19px;margin-top:12px}
+.sender{width:100%;margin-top:23px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.sender label{display:block;text-align:left;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 9px}
+.sender-row{display:flex;gap:8px}
+input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.16);border-radius:12px;padding:13px;color:white;font:14px Arial,sans-serif;outline:none}
+input:focus{border-color:var(--gold)}
+.sender button{background:var(--gold);color:#211923;font-weight:bold;padding:0 15px}
+#linkStatus{font:11px/1.5 Arial,sans-serif;color:var(--muted);text-align:left;margin-top:9px;overflow-wrap:anywhere;min-height:16px}
+footer{font:9px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#817482;margin-top:22px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+
+.together-scene{height:190px;width:100%;position:relative;overflow:hidden;border-radius:17px;margin:0 auto 22px;
+  background:linear-gradient(180deg,#27213a 0%,#46304a 58%,#252033 100%);border:1px solid rgba(232,199,131,.2)}
+.together-scene:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-34px;height:85px;border-radius:50% 50% 0 0;
+  background:linear-gradient(180deg,#292331,#17151f);box-shadow:0 -8px 28px rgba(20,15,27,.3)}
+.moon{position:absolute;right:13%;top:22px;width:35px;height:35px;border-radius:50%;background:#f6dfb0;
+  box-shadow:0 0 28px rgba(246,223,176,.45);animation:moonGlow 3s ease-in-out infinite}
+@keyframes moonGlow{50%{box-shadow:0 0 42px rgba(246,223,176,.8);transform:scale(1.06)}}
+.people{position:absolute;z-index:2;bottom:17px;left:50%;width:150px;height:105px;transform:translateX(-50%)}
+.person{position:absolute;bottom:0;width:62px;height:100px;animation:sway 3.2s ease-in-out infinite;transform-origin:bottom center}
+.person-a{left:13px}.person-b{right:13px;animation-delay:-1.6s}
+.person .head{position:absolute;top:4px;left:17px;width:30px;height:33px;border-radius:48% 48% 45% 45%;background:#b77f67;
+  box-shadow:inset -5px -3px 0 rgba(55,31,35,.13)}
+.person-b .head{background:#d39a7b}
+.person .body{position:absolute;bottom:0;left:5px;width:53px;height:69px;border-radius:24px 24px 8px 8px;
+  background:linear-gradient(120deg,#d7a9b6,#8e627d);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.person-b .body{background:linear-gradient(120deg,#d9bd83,#8c6a50)}
+@keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-3px)}}
+.firework{position:absolute;width:5px;height:5px;border-radius:50%;z-index:1;animation:fireworkPop 2.8s ease-out infinite}
+.firework i{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:50%;background:#f4d58f;
+  box-shadow:0 0 7px #f4d58f;transform:rotate(var(--a)) translateY(-23px);animation:sparkleOut 2.8s ease-out infinite}
+.firework i:nth-child(1){--a:0deg}.firework i:nth-child(2){--a:60deg}.firework i:nth-child(3){--a:120deg}
+.firework i:nth-child(4){--a:180deg}.firework i:nth-child(5){--a:240deg}.firework i:nth-child(6){--a:300deg}
+.fw-one{left:23%;top:50px}.fw-two{left:68%;top:75px;animation-delay:.9s}.fw-three{left:48%;top:32px;animation-delay:1.6s}
+.fw-two i{animation-delay:.9s}.fw-three i{animation-delay:1.6s}
+@keyframes fireworkPop{0%,100%{opacity:0;transform:scale(.2)}20%,65%{opacity:1;transform:scale(1)}}
+@keyframes sparkleOut{0%,12%{opacity:0}25%,65%{opacity:1}90%,100%{opacity:0}}
+.scene-caption{position:absolute;z-index:3;bottom:9px;left:0;right:0;font:8px Arial,sans-serif;letter-spacing:.28em;
+  text-transform:uppercase;color:rgba(255,239,211,.75)}
+.music-control{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px auto 0}
+.music-control button{background:rgba(255,255,255,.08);border:1px solid rgba(232,199,131,.4);color:var(--cream);padding:10px 15px}
+.music-control small{font:10px Arial,sans-serif;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sparkle">✧</div><div class="sparkle">✦</div><div class="sparkle">✧</div>
+<canvas id="confetti"></canvas>
+<main>
+  <div class="kicker">A very unofficial announcement</div>
+  <h1>Hey, <span>Saabiraa.</span></h1>
+  <p class="intro">Please give this tiny website 30 seconds. It has been working very hard to get your attention.</p>
+
+  <section class="panel">
+
+    <div class="together-scene" aria-label="Two people watching New Year fireworks together">
+      <div class="moon"></div>
+      <div class="firework fw-one"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="firework fw-two"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="firework fw-three"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="people">
+        <div class="person person-a"><span class="head"></span><span class="body"></span></div>
+        <div class="person person-b"><span class="head"></span><span class="body"></span></div>
+      </div>
+      <div class="scene-caption">same sky · new beginnings</div>
+    </div>
+    <div class="stamp">♡</div>
+    <h2>Important notice.</h2>
+    <p>This page has one serious purpose: to remind you that someone is quietly wishing you a year full of good things.</p>
+    <button class="primary" id="openBtn">Okay, show me the notice ✨</button>
+    <div id="surprise" aria-live="polite"></div>
+    <div class="music-control">
+      <button type="button" id="musicBtn" aria-pressed="false">♫ Play a little tune</button>
+      <small id="musicState">optional · tap to play</small>
+    </div>
+    <div class="music-control">
+      <button type="button" id="readBtn" aria-pressed="false">◖ Read the wish aloud</button>
+      <small id="readState">let the words speak</small>
+    </div>
+
+    <div class="hidden-note" id="note">
+      <div class="big">Plot twist: it's you. 🌷</div>
+      <p>I hope 2027 is kind to you. I hope you laugh until your cheeks hurt, achieve the things you don't tell everyone about, and find peace even on the messy days.</p>
+      <p>And if the year ever gets a little too serious, I hope you remember to take a break, eat something nice, and not argue with your pillow at 2 a.m. (It never wins.)</p>
+      <p>Jokes aside, I'm genuinely glad our paths crossed. You matter, and I hope life gives you plenty of reasons to feel that.</p>
+      <div class="signature">Happy New Year, Saabiraa. ♡</div>
+    </div>
+
+    <div class="mini-game">
+      <div class="question">One extremely important question:</div>
+      <div class="choices">
+        <button type="button" data-answer="correct">Will 2027 be your year?</button>
+        <button type="button" data-answer="maybe">Need to check my calendar</button>
+      </div>
+      <div id="gameResult" aria-live="polite"></div>
+    </div>
+
+    <div class="sender">
+      <label for="fromName">Add your name to the little surprise</label>
+      <div class="sender-row">
+        <input id="fromName" maxlength="40" placeholder="Your name (optional)" autocomplete="name">
+        <button type="button" id="makeLink">Make link</button>
+      </div>
+      <div id="linkStatus" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <footer>Made with warmth, a little mischief & zero drama · 2027</footer>
+</main>
+<script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  const to=(params.get("to")||"Saabiraa").trim().slice(0,40)||"Saabiraa";
+  const from=(params.get("from")||"").trim().slice(0,40);
+  document.querySelector("h1 span").textContent=to+".";
+  if(from)document.querySelector(".signature").textContent="Happy New Year, "+to+". ♡ — "+from;
+
+  const note=document.getElementById("note"),surprise=document.getElementById("surprise");
+  const openBtn=document.getElementById("openBtn");
+  let opened=false;
+  openBtn.addEventListener("click",()=>{
+    if(opened)return;
+    opened=true;note.classList.add("show");
+    openBtn.textContent="Notice successfully delivered ✓";
+    surprise.textContent="Breaking news: you are officially appreciated.";
+    burst();softChime();
+    try{if(navigator.vibrate)navigator.vibrate([20,35,20]);}catch(e){}
+  });
+  document.querySelectorAll("[data-answer]").forEach(btn=>btn.addEventListener("click",()=>{
+    document.getElementById("gameResult").textContent=btn.dataset.answer==="correct"
+      ?"Correct answer. Finally, someone sensible. 😌"
+      :"Calendar says: absolutely yes. I checked twice. 😂";
+    burst();
+  }));
+
+  const canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");
+  let pieces=[],running=false;
+  function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0)}
+  resize();addEventListener("resize",resize);
+  function burst(){
+    for(let i=0;i<100;i++){
+      const a=Math.random()*Math.PI*2,s=2+Math.random()*5;
+      pieces.push({x:innerWidth/2,y:innerHeight*.48,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,
+        life:55+Math.random()*30,size:2+Math.random()*4,rot:Math.random()*6,spin:(Math.random()-.5)*.2,
+        color:["#e8c783","#f3a9b9","#fff0dc","#b9a5d4"][i%4]});
+    }
+    if(!running){running=true;requestAnimationFrame(tick)}
+  }
+  function tick(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    pieces=pieces.filter(p=>p.life>0);
+    pieces.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.99;p.rot+=p.spin;p.life--;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=Math.min(1,p.life/20);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.7);ctx.restore();
+    });
+    if(pieces.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight)}
+  }
+  function softChime(){
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      const ac=new AC(),osc=ac.createOscillator(),gain=ac.createGain();
+      osc.type="sine";osc.frequency.setValueAtTime(587.33,ac.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880,ac.currentTime+.18);
+      gain.gain.setValueAtTime(.0001,ac.currentTime);gain.gain.exponentialRampToValueAtTime(.045,ac.currentTime+.02);
+      gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.38);
+      osc.connect(gain);gain.connect(ac.destination);osc.start();osc.stop(ac.currentTime+.4);
+      osc.onended=()=>ac.close().catch(()=>{});
+    }catch(e){}
+  }
+
+  // A tiny original, synthesized New Year melody. Browsers require a user tap before audio.
+  let musicContext=null,musicTimer=null,musicOn=false,musicStep=0;
+  const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+  function playNote(){
+    if(!musicContext||musicContext.state==="closed")return;
+    const now=musicContext.currentTime;
+    const osc=musicContext.createOscillator(),gain=musicContext.createGain();
+    osc.type="sine";osc.frequency.value=melody[musicStep%melody.length];
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.06);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.62);
+    osc.connect(gain);gain.connect(musicContext.destination);osc.start(now);osc.stop(now+.65);
+    musicStep++;
+  }
+  async function toggleMusic(){
+    const btn=document.getElementById("musicBtn"),state=document.getElementById("musicState");
+    if(musicOn){
+      musicOn=false;clearInterval(musicTimer);
+      if(musicContext)await musicContext.suspend().catch(()=>{});
+      btn.textContent="♫ Play a little tune";btn.setAttribute("aria-pressed","false");state.textContent="music paused";return;
+    }
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC){state.textContent="Audio isn't supported in this browser.";return;}
+      if(!musicContext)musicContext=new AC();
+      await musicContext.resume();
+      musicOn=true;playNote();musicTimer=setInterval(playNote,520);
+      btn.textContent="Ⅱ Pause the tune";btn.setAttribute("aria-pressed","true");state.textContent="a tiny original melody";
+    }catch(_){state.textContent="Tap again to allow audio playback.";}
+  }
+  document.getElementById("musicBtn").addEventListener("click",toggleMusic);
+
+
+  // Optional spoken narration using the browser's built-in speech engine.
+  let speaking=false;
+  const readBtn=document.getElementById("readBtn");
+  const readState=document.getElementById("readState");
+  function finishReading(){
+    speaking=false;
+    readBtn.textContent="◖ Read the wish aloud";
+    readBtn.setAttribute("aria-pressed","false");
+    readState.textContent="let the words speak";
+  }
+  readBtn.addEventListener("click",()=>{
+    try{
+      if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+        readState.textContent="Spoken reading isn't supported in this browser.";
+        return;
+      }
+      if(speaking){
+        window.speechSynthesis.cancel();
+        finishReading();
+        return;
+      }
+      const spokenText =
+        "Hey, " + to + ". Important notice. " +
+        "This page has one serious purpose: to remind you that someone is quietly wishing you a year full of good things. " +
+        "I hope 2027 is kind to you. I hope you laugh until your cheeks hurt, achieve the things you don't tell everyone about, and find peace even on the messy days. " +
+        "And if the year ever gets a little too serious, I hope you remember to take a break, eat something nice, and not argue with your pillow at 2 a.m. It never wins. " +
+        "Jokes aside, I'm genuinely glad our paths crossed. You matter, and I hope life gives you plenty of reasons to feel that. " +
+        "Happy New Year, " + to + ".";
+      window.speechSynthesis.cancel();
+      const utterance=new SpeechSynthesisUtterance(spokenText);
+      utterance.rate=0.9;
+      utterance.pitch=1.04;
+      utterance.volume=1;
+      const voices=window.speechSynthesis.getVoices();
+      const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang) && /female|woman|zira|samantha|aria/i.test(v.name))
+        || voices.find(v=>/^en(-|_)/i.test(v.lang));
+      if(preferred)utterance.voice=preferred;
+      utterance.onstart=()=>{
+        speaking=true;
+        readBtn.textContent="■ Stop reading";
+        readBtn.setAttribute("aria-pressed","true");
+        readState.textContent="playing the message aloud…";
+      };
+      utterance.onend=finishReading;
+      utterance.onerror=finishReading;
+      window.speechSynthesis.speak(utterance);
+      readState.textContent="starting narration…";
+    }catch(_){
+      finishReading();
+      readState.textContent="Couldn't start spoken reading on this device.";
+    }
+  });
+
+  document.getElementById("makeLink").addEventListener("click",async()=>{
+    const name=document.getElementById("fromName").value.trim().slice(0,40);
+    const status=document.getElementById("linkStatus");
+    if(location.protocol==="file:"){
+      status.textContent="First host this HTML online (for example, on GitHub Pages or Netlify), then create your share link.";
+      return;
+    }
+    const url=new URL(location.href);url.searchParams.set("to",to);
+    if(name)url.searchParams.set("from",name);else url.searchParams.delete("from");
+    try{await navigator.clipboard.writeText(url.toString());status.textContent="Link copied — ready to send to "+to+" ♡";}
+    catch(e){status.textContent=url.toString();}
+  });
+})();
+</script>
+</body>
+</html>
